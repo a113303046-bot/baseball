@@ -24,7 +24,7 @@ flowchart TD
 - `index.html`、`style.css`：網站頁面、元件與版面樣式。
 - `data/`：球隊、冠軍、票房、國際賽和其他沿革資料。
 - `js/`、`script.js`：頁面初始化、導覽、表格、圖表、對話視窗與 AI 助手。
-- `image/`、`amateurleague/`、`winterleague/`：網站圖標、隊徽及聯盟圖片。
+- `image/`、`amateurleague/`、`winterleague/`：網站圖標、隊徽及聯盟圖片；手機圖標格式由 `manifest.webmanifest` 設定。
 - `firestore.rules`：冠軍資料讀寫權限及欄位驗證。
 
 ## 架構與版本紀錄
