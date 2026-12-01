@@ -26,9 +26,11 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeTeamProfileDialog();
     initializeChampionGameDialog();
     initializeTaiwanSeriesDialog();
+    initializeChallengeSeriesDialog();
     initializeChampionConfetti();
     initializeSeasonProfileDialog();
     initializeYearArchiveDialog();
+    initializeHistoricalFantasyTeam();
     initializeChampionshipAdmin();
     initializeInternationalHistory();
 

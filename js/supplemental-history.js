@@ -135,7 +135,26 @@ function initializeSupplementalHistoryPages() {
     const amateurHistoryColors = ['#e6e9df', '#e4e8e9', '#ffebec', '#c1ffe4', '#e9e4d7', '#f2e0e2', '#f2e4dc', '#e5e8ef', '#e5e7ed', '#e5eadc', '#ece0d5'];
     const amateurHistoryLaneColors = {
         '合作金庫': '#96b59a',
-        '台灣電力': '#88a6c1'
+        '台灣電力': '#88a6c1',
+        'taipei-city': '#72839F',
+        'taipei-sports-a': '#7587A4',
+        'taipei-sports-b': '#7587A4',
+        'provincial-sports-college': '#AFCDF0',
+        'culture-university': '#F4E1CA',
+        'fju': '#F3E7B8',
+        '兄弟飯店': '#E2E2DF',
+        '味全': '#F4DDDC',
+        '時報鷹': '#D9D9D6',
+        '三商行': '#DCE6F4',
+        '統一': '#DCEBDD',
+        'national-sports-institute': '#C6D9C7',
+        'taoyuan-city': '#B8D4F2',
+        'new-taipei-city': '#E9C3C3',
+        'pingtung-redtails': '#D8EDB8',
+        'tung-yue': '#DCE6F4',
+        'litobio': '#DDEAF4',
+        'national-army-land': '#DCE6F4',
+        'national-army-air': '#FFFDF7'
     };
     const pages = [
         {

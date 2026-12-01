@@ -202,6 +202,129 @@ function initializeTaiwanSeriesDialog() {
     });
 }
 
+function createChallengeSeriesTeamPanel(teamName, record, status, year, isWinner) {
+    const panel = document.createElement('div');
+    panel.className = `taiwan-series-team ${isWinner ? 'is-champion' : 'is-runner-up'}`;
+    const logoKey = getTaiwanSeriesLogoKey(teamName, year);
+    const logoPath = teamLogos[logoKey] || teamLogos[teamName];
+    if (logoPath) {
+        const logo = document.createElement('img');
+        logo.className = 'taiwan-series-team-logo';
+        logo.src = logoPath;
+        logo.alt = `${getTeamDisplayName(teamName)}隊徽`;
+        logo.onerror = () => logo.remove();
+        panel.appendChild(logo);
+    }
+    const name = document.createElement('strong');
+    name.className = 'taiwan-series-team-name';
+    name.textContent = getTeamDisplayName(teamName);
+    const result = document.createElement('span');
+    result.className = 'taiwan-series-team-result';
+    result.textContent = `${record[0]} 勝・${record[1]} 敗`;
+    const statusLabel = document.createElement('span');
+    statusLabel.className = 'challenge-series-team-status';
+    statusLabel.textContent = status;
+    panel.append(name, result, statusLabel);
+    return panel;
+}
+
+function initializeChallengeSeriesDialog() {
+    const tableBody = document.getElementById('team-history-body');
+    const dialog = document.getElementById('challenge-series-dialog');
+    const content = document.getElementById('challenge-series-content');
+    const closeButton = document.getElementById('challenge-series-close');
+    if (!tableBody || !dialog || !content || !closeButton) return;
+
+    tableBody.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const trigger = event.target.closest('.challenge-series-trigger');
+        if (!trigger) return;
+        const year = Number(trigger.dataset.year);
+        const series = challengeSeriesResults[year];
+        if (!series?.score) return;
+
+        content.replaceChildren();
+        const kicker = document.createElement('p');
+        kicker.className = 'section-kicker';
+        kicker.textContent = 'PLAYOFF SERIES · CHALLENGE';
+        const season = document.createElement('p');
+        season.className = 'team-profile-season';
+        season.textContent = `中華職棒 ${year - 1989} 年｜季後挑戰賽`;
+        const title = document.createElement('h3');
+        title.id = 'challenge-series-title';
+        title.textContent = `${year} 年季後挑戰賽`;
+        content.append(kicker, season, title);
+
+        const matchup = document.createElement('div');
+        matchup.className = 'taiwan-series-matchup';
+        matchup.setAttribute('aria-label', '季後挑戰賽系列賽勝敗');
+        matchup.append(
+            createChallengeSeriesTeamPanel(
+                series.winner,
+                series.score,
+                '晉級台灣大賽',
+                year,
+                true
+            )
+        );
+        const separator = document.createElement('span');
+        separator.className = 'taiwan-series-versus';
+        separator.textContent = '—';
+        separator.setAttribute('aria-hidden', 'true');
+        matchup.append(separator, createChallengeSeriesTeamPanel(
+            series.loser,
+            [series.score[1], series.score[0]],
+            '止步季後挑戰賽',
+            year,
+            false
+        ));
+        content.appendChild(matchup);
+
+        if (series.games) {
+            const sequence = document.createElement('p');
+            sequence.className = 'taiwan-series-game-sequence';
+            sequence.textContent = `晉級隊逐戰結果（○勝、●敗、☆保送勝、★保送敗）：${series.games}`;
+            content.appendChild(sequence);
+        }
+        if (series.byeWins || series.byeLosses) {
+            const byeNote = document.createElement('p');
+            byeNote.className = 'taiwan-series-bye-note';
+            byeNote.textContent = series.byeWins
+                ? `晉級隊含 ${series.byeWins} 場保送勝。`
+                : `晉級隊因對手保送勝 ${series.byeLosses} 場。`;
+            content.appendChild(byeNote);
+        }
+
+        const qualificationSection = document.createElement('section');
+        qualificationSection.className = 'challenge-series-qualification';
+        const qualificationHeading = document.createElement('h4');
+        qualificationHeading.textContent = '兩隊參賽資格';
+        const qualificationGrid = document.createElement('div');
+        qualificationGrid.className = 'challenge-series-qualification-grid';
+        [
+            [series.winner, series.winnerQualification],
+            [series.loser, series.loserQualification]
+        ].forEach(([teamName, reason]) => {
+            const card = document.createElement('article');
+            card.className = 'challenge-series-qualification-card';
+            const team = document.createElement('strong');
+            team.textContent = getTeamDisplayName(teamName);
+            const detail = document.createElement('p');
+            detail.textContent = reason;
+            card.append(team, detail);
+            qualificationGrid.appendChild(card);
+        });
+        qualificationSection.append(qualificationHeading, qualificationGrid);
+        content.appendChild(qualificationSection);
+
+        dialog.showModal();
+    });
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+}
+
 let championshipConfettiCanvas = null;
 let championshipConfettiFrame = null;
 let championshipConfettiResizeHandler = null;
@@ -646,6 +769,24 @@ function initializeYearArchiveDialog() {
                 `台灣大賽年度總冠軍：${tmlStandings.champion}`
             ));
         }
+        const bulletin = document.createElement('section');
+        bulletin.className = 'year-archive-bulletin';
+        const bulletinHeading = document.createElement('h4');
+        bulletinHeading.textContent = '聯盟布告欄';
+        const bulletinList = document.createElement('ul');
+        bulletinList.className = 'year-archive-bulletin-list';
+        (leagueBulletinData[year] || []).forEach(item => {
+            const bulletinItem = document.createElement('li');
+            bulletinItem.className = 'year-archive-bulletin-item';
+            const title = document.createElement('strong');
+            title.textContent = item.title;
+            const detail = document.createElement('p');
+            detail.textContent = item.detail;
+            bulletinItem.append(title, detail);
+            bulletinList.appendChild(bulletinItem);
+        });
+        bulletin.append(bulletinHeading, bulletinList);
+
         const sources = document.createElement('nav');
         sources.className = 'team-profile-sources';
         sources.setAttribute('aria-label', `${year} 年戰績來源`);
@@ -663,7 +804,7 @@ function initializeYearArchiveDialog() {
             });
         content.append(kicker, heading);
         if (sloganSection) content.appendChild(sloganSection);
-        content.append(introTitle, intro, standings, sources);
+        content.append(bulletin, introTitle, intro, standings, sources);
         dialog.showModal();
     }));
 

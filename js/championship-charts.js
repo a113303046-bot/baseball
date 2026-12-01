@@ -219,6 +219,7 @@ function setActiveHistoryPage(pageId) {
         'attendance-history-page': '中職歷年票房',
         'international-history-page': '國際賽成績沿革',
         'draft-history-page': '歷年選秀',
+        'historical-fantasy-team-page': '歷史夢幻隊',
         'winter-league-history-page': '冬盟沿革',
         'amateur-baseball-history-page': '業餘棒球沿革',
         'match-fixing-history-page': '職棒假球事件沿革'
@@ -230,6 +231,7 @@ function setActiveHistoryPage(pageId) {
         'attendance-history-page': '依年度比較總觀眾人次與平均單場進場人數。',
         'international-history-page': '從 1969 年起，依代表隊層級瀏覽國際賽成績。',
         'draft-history-page': '依年度、場次和球隊查閱中華職棒各輪選秀名單。',
+        'historical-fantasy-team-page': '選出你心目中的中職歷史最佳球員，整理一份屬於自己的夢幻隊。',
         'winter-league-history-page': '依年度整理冬季聯盟參賽隊伍與沿革。',
         'amateur-baseball-history-page': '依年度整理業餘棒球隊伍、賽事與沿革。',
         'match-fixing-history-page': '沿著 1995 至 2009 年的事件年表，理解職棒誠信與信任的重量。'
@@ -245,6 +247,7 @@ function syncHistoryPageFromHash() {
         '#attendance-history-page': 'attendance-history-page',
         '#international-history-page': 'international-history-page',
         '#draft-history-page': 'draft-history-page',
+        '#historical-fantasy-team-page': 'historical-fantasy-team-page',
         '#winter-league-history-page': 'winter-league-history-page',
         '#amateur-baseball-history-page': 'amateur-baseball-history-page',
         '#match-fixing-history-page': 'match-fixing-history-page'

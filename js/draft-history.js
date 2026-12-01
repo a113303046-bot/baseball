@@ -160,6 +160,19 @@ function initializeDraftHistory() {
                 }
             }
         });
+        blocks.filter(block => block.year === 2013 && block.label === '一般選秀' && !block.specialExam && !block.missing)
+            .forEach(block => {
+                const lions = block.teams.find(team => /^統一/.test(team.name));
+                if (!lions) return;
+                const firstThree = new Set(['1', '2', '3', '一', '二', '三']);
+                lions.picks = [
+                    ...['第一輪', '第二輪', '第三輪'].map(round => ({ round, player: '無權', unavailable: true })),
+                    ...lions.picks.filter(pick => {
+                        const round = pick.round.replace(/\s/g, '').replace(/^第/, '').replace(/輪$/, '');
+                        return !firstThree.has(round);
+                    })
+                ];
+            });
         return blocks;
     };
 
@@ -182,7 +195,7 @@ function initializeDraftHistory() {
             round.className = 'draft-pick-round';
             round.textContent = pick.round;
             const player = document.createElement('span');
-            player.className = 'draft-pick-player';
+            player.className = `draft-pick-player${pick.unavailable ? ' draft-no-right-label' : ''}`;
             player.textContent = pick.player;
             item.append(round, player);
             list.appendChild(item);

@@ -128,12 +128,20 @@ function addChallengeSeriesMark(cell, year, teamName) {
     const isWinner = result.winner === teamName;
     if (!isWinner && result.loser !== teamName) return;
 
-    const mark = document.createElement('span');
+    const mark = document.createElement(isWinner ? 'button' : 'span');
     const label = isWinner ? '挑戰賽勝者' : '挑戰賽敗者';
     mark.className = `challenge-series-mark ${isWinner ? 'is-winner' : 'is-loser'}`;
     mark.title = `${year} 年${getTeamDisplayName(teamName)}｜${label}`;
-    mark.setAttribute('role', 'img');
     mark.setAttribute('aria-label', mark.title);
+    if (isWinner) {
+        mark.type = 'button';
+        mark.classList.add('challenge-series-trigger');
+        mark.dataset.year = String(year);
+        mark.setAttribute('aria-haspopup', 'dialog');
+        mark.setAttribute('aria-controls', 'challenge-series-dialog');
+    } else {
+        mark.setAttribute('role', 'img');
+    }
 
     if (isWinner) {
         const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

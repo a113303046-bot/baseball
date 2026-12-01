@@ -40,6 +40,24 @@ const amateurBaseballHistoryLaneByName = {
     '中華培訓隊': 'taiwan-training-team'
 };
 
+const amateurBaseballHistoryColorByName = {
+    '臺東綺麗珊瑚': '#F3D8D5',
+    '綺麗珊瑚': '#F3D8D5',
+    '奇麗珊瑚': '#F3D8D5',
+    '威達超舜': '#F4E1CA',
+    '台中威達超舜': '#F4E1CA',
+    '台中威達': '#F4E1CA',
+    '台中運動家': '#F3E7B8',
+    '臺中台壽保': '#F3E7B8',
+    '台中': '#F3E7B8',
+    '台中台壽霸龍': '#F3E7B8',
+    '台壽霸龍': '#F3E7B8',
+    '台北興富發': '#72839F',
+    '安永鮮物': '#E5F0D9',
+    '全越運動': '#F3E7B8',
+    '台南市': '#DCEBDD'
+};
+
 const amateurBaseballHistoryLogoByName = {
     '合作金庫': 'amateurleague/合作金庫.jpeg',
     '台灣電力': 'amateurleague/台電.png',
@@ -69,6 +87,7 @@ function createAmateurBaseballHistoryYear(year, teams) {
             return {
                 name,
                 ...(amateurBaseballHistoryLogoByName[name] ? { logo: amateurBaseballHistoryLogoByName[name] } : {}),
+                ...(amateurBaseballHistoryColorByName[name] ? { color: amateurBaseballHistoryColorByName[name] } : {}),
                 ...(lineageLane ? { lane: lineageLane } : {}),
                 ...(span ? { span } : {})
             };

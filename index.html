@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#12372d">
     <meta name="description" content="中華職棒球隊沿革與年度冠軍紀錄。">
     <title>中華職棒球隊沿革｜棒球史冊</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -125,6 +126,10 @@
                 <button class="team-profile-close" id="taiwan-series-close" type="button" aria-label="關閉台灣大賽結果">×</button>
                 <article class="team-profile-content" id="taiwan-series-content"></article>
             </dialog>
+            <dialog class="team-profile-dialog game-summary-dialog" id="challenge-series-dialog" aria-labelledby="challenge-series-title">
+                <button class="team-profile-close" id="challenge-series-close" type="button" aria-label="關閉季後挑戰賽結果">×</button>
+                <article class="team-profile-content" id="challenge-series-content"></article>
+            </dialog>
             <dialog class="team-profile-dialog" id="season-profile-dialog" aria-labelledby="season-profile-title">
                 <button class="team-profile-close" id="season-profile-close" type="button" aria-label="關閉球隊年度簡介">×</button>
                 <article class="team-profile-content" id="season-profile-content">
@@ -144,6 +149,7 @@
                     <a href="#attendance-history-page">中職歷年票房</a>
                     <a href="#international-history-page">國際賽沿革</a>
                     <a href="#draft-history-page">歷年選秀</a>
+                    <a href="#historical-fantasy-team-page">歷史夢幻隊</a>
                     <a href="#winter-league-history-page">冬盟沿革</a>
                     <a href="#amateur-baseball-history-page">業餘棒球沿革</a>
                 </nav>
@@ -421,6 +427,67 @@
                     <div class="draft-year-list" id="draft-year-list"></div>
                     <button class="draft-retry-button" id="draft-retry" type="button" hidden>重新載入</button>
                 </section>
+                <section class="history-page-view fantasy-team-page" id="historical-fantasy-team-page" aria-labelledby="historical-fantasy-team-title" hidden>
+                    <div class="fantasy-team-heading">
+                        <div><p class="section-kicker">HISTORICAL DREAM TEAM</p><h3 id="historical-fantasy-team-title">歷史夢幻隊</h3></div>
+                        <p class="fantasy-team-autosave" id="fantasy-team-save-status" role="status" aria-live="polite">名單會自動儲存在這個瀏覽器。</p>
+                    </div>
+                    <p class="fantasy-team-intro">選出你心目中的中職歷史最強球員。名單整合獎項得主與臺灣旅外職棒球員，依內野、外野、捕手與投手分類，並排除洋將；各守位選單只顯示對應類別。野手分為一陣、二陣、三陣，每陣都可安排守位與一至九棒；投手分為先發、中繼與後援。下拉選單可輸入姓名快速尋找。</p>
+                    <div class="fantasy-team-toolbar">
+                        <p class="fantasy-team-progress" id="fantasy-team-progress" aria-live="polite">目前填寫 0 / 38 個名額</p>
+                        <div>
+                            <a class="fantasy-team-source" href="https://zh.wikipedia.org/zh-tw/中華職棒獎項" target="_blank" rel="noopener noreferrer">獎項來源 ↗</a>
+                            <a class="fantasy-team-source" href="https://twbsball.dils.tku.edu.tw/index.php/臺灣旅外職棒球員列表" target="_blank" rel="noopener noreferrer">旅外名單來源 ↗</a>
+                            <span class="fantasy-team-candidate-count" id="fantasy-team-player-count"></span>
+                            <button class="fantasy-team-action" id="fantasy-team-copy" type="button">複製名單</button>
+                            <button class="fantasy-team-action is-secondary" id="fantasy-team-clear" type="button">清除名單</button>
+                        </div>
+                    </div>
+                    <div class="fantasy-team-subnav" role="tablist" aria-label="夢幻隊名單類別">
+                        <button class="fantasy-team-subnav-button" id="fantasy-batters-tab" type="button" role="tab" aria-selected="true" aria-controls="fantasy-batters-panel">野手</button>
+                        <button class="fantasy-team-subnav-button" id="fantasy-pitchers-tab" type="button" role="tab" aria-selected="false" aria-controls="fantasy-pitchers-panel" tabindex="-1">投手</button>
+                    </div>
+                    <section class="fantasy-team-panel" id="fantasy-batters-panel" role="tabpanel" aria-labelledby="fantasy-batters-tab">
+                        <section class="fantasy-fieldboard" aria-labelledby="fantasy-fieldboard-title">
+                            <div class="fantasy-fieldboard-heading">
+                                <div><h4 id="fantasy-fieldboard-title">野手守位球場圖</h4><p>切換陣別查看球場配置，並在右側安排該陣棒次。</p></div>
+                                <span id="fantasy-lineup-label">一陣</span>
+                            </div>
+                            <div class="fantasy-lineup-tabs" id="fantasy-lineup-tabs" role="tablist" aria-label="選擇野手陣容">
+                                <button class="fantasy-lineup-tab" type="button" role="tab" aria-selected="true" aria-controls="fantasy-batters-groups">一陣</button>
+                                <button class="fantasy-lineup-tab" type="button" role="tab" aria-selected="false" aria-controls="fantasy-batters-groups" tabindex="-1">二陣</button>
+                                <button class="fantasy-lineup-tab" type="button" role="tab" aria-selected="false" aria-controls="fantasy-batters-groups" tabindex="-1">三陣</button>
+                            </div>
+                            <div class="fantasy-field-layout">
+                                <div class="fantasy-field-map" id="fantasy-field-map">
+                                    <svg viewBox="0 0 640 520" role="img" aria-labelledby="fantasy-field-svg-title fantasy-field-svg-description">
+                                        <title id="fantasy-field-svg-title">棒球場俯視圖</title>
+                                        <desc id="fantasy-field-svg-description">本壘在下方，外野在上方，標示捕手、一壘、二壘、三壘、游擊以及左中右外野位置。</desc>
+                                        <path class="fantasy-field-fence" d="M67 218 A355 355 0 0 1 573 218" />
+                                        <path class="fantasy-field-grass" d="M320 438 67 218 A355 355 0 0 1 573 218Z" />
+                                        <path class="fantasy-field-warning-track" d="M91 218 A325 325 0 0 1 549 218" />
+                                        <path class="fantasy-field-grass-inner" d="M320 415 95 221 A315 315 0 0 1 545 221Z" />
+                                        <path class="fantasy-field-foul-line" d="M320 438 67 218M320 438 573 218" />
+                                        <path class="fantasy-field-infield-dirt" d="M320 428 398 350 320 272 242 350Z" />
+                                        <path class="fantasy-field-infield-grass" d="M320 406 375 351 320 296 265 351Z" />
+                                        <circle class="fantasy-field-mound" cx="320" cy="351" r="17" />
+                                        <path class="fantasy-field-basepath" d="M320 420 390 350 320 280 250 350Z" />
+                                        <rect class="fantasy-field-base" x="315" y="275" width="10" height="10" transform="rotate(45 320 280)" />
+                                        <rect class="fantasy-field-base" x="385" y="345" width="10" height="10" transform="rotate(45 390 350)" />
+                                        <rect class="fantasy-field-base" x="245" y="345" width="10" height="10" transform="rotate(45 250 350)" />
+                                        <path class="fantasy-field-home-plate" d="M313 416h14v9l-7 7-7-7Z" />
+                                    </svg>
+                                    <div class="fantasy-field-markers" id="fantasy-field-markers"></div>
+                                </div>
+                                <aside class="fantasy-batting-order-panel" id="fantasy-batting-order-controls" aria-label="棒次安排"></aside>
+                            </div>
+                        </section>
+                        <div class="fantasy-team-groups" id="fantasy-batters-groups"></div>
+                    </section>
+                    <section class="fantasy-team-panel" id="fantasy-pitchers-panel" role="tabpanel" aria-labelledby="fantasy-pitchers-tab" hidden>
+                        <div class="fantasy-team-groups" id="fantasy-pitchers-groups"></div>
+                    </section>
+                </section>
                 <section class="history-page-view supplemental-history-page" id="winter-league-history-page" aria-labelledby="winter-league-history-title" hidden>
                     <div class="supplemental-history-heading">
                         <div><p class="section-kicker">WINTER LEAGUE TIMELINE</p><h3 id="winter-league-history-title">冬盟沿革</h3></div>
@@ -582,7 +649,10 @@
     <script src="data/championship-data.js"></script>
     <script src="data/taiwan-series-data.js"></script>
     <script src="data/year-archive-data.js"></script>
+    <script src="data/league-bulletin-data.js"></script>
     <script src="data/challenge-series-data.js"></script>
+    <script src="data/fantasy-award-players-data.js"></script>
+    <script src="data/fantasy-award-player-groups-data.js"></script>
     <script src="data/international-history-data.js"></script>
     <script src="data/winter-league-history-data.js"></script>
     <script src="data/amateur-baseball-history-data.js"></script>
@@ -597,6 +667,7 @@
     <script src="js/attendance-history.js"></script>
     <script src="js/supplemental-history.js"></script>
     <script src="js/draft-history.js"></script>
+    <script src="js/fantasy-team.js"></script>
     <script src="js/championship-admin.js"></script>
     <script src="script.js"></script>
     <script type="module" src="js/ai-assistant.js"></script>
