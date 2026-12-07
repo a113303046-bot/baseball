@@ -2,6 +2,8 @@
 
 以繁體中文整理中華職棒球隊沿革與棒球歷史資料的單頁網站。
 
+網站：[棒球史冊](https://a113303046-bot.github.io/baseball/)
+
 ## 系統架構
 
 網站以 HTML、CSS 與 JavaScript 建構。歷史沿革資料主要由專案內的 `data/` 檔案提供，瀏覽器端腳本負責繪製頁面與互動；Firebase 提供 Google 登入、冠軍資料管理，以及 AI 助手服務。
