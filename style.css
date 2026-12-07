@@ -338,6 +338,7 @@ body {
 
 .history-section { margin-top: 0; }
 .history-page-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 7px 22px; border-bottom: 1px solid #ddd6c7; }
+.history-page-nav-toggle { display: none; }
 .history-page-nav a { position: relative; display: inline-flex; min-height: 42px; align-items: center; padding: 0 14px; color: #737b72; font-size: 12px; font-weight: 700; text-decoration: none; }
 .history-page-nav a:hover { color: var(--field); }
 .history-page-nav a[aria-current="page"] { color: var(--field); }
@@ -451,6 +452,51 @@ body {
 .international-heading .section-kicker { margin-bottom: 5px; font-size: 9px; }
 .international-heading h3 { margin: 0; color: #25372e; font-size: 21px; letter-spacing: .05em; }
 .international-intro { margin: 0; color: #737b72; font-size: 11px; line-height: 1.6; }
+.ballpark-hero { position: relative; display: grid; min-height: 245px; grid-template-columns: minmax(0, 1fr) 160px; align-items: center; gap: 24px; margin: 0 0 26px; overflow: hidden; padding: 30px 38px; border-radius: 5px; background: #17372e; color: #f8f5e9; }
+.ballpark-hero::before { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,.045) 40px), linear-gradient(110deg, transparent 58%, rgba(255,255,255,.035)); content: ""; }
+.ballpark-hero-copy { position: relative; z-index: 1; max-width: 730px; }
+.ballpark-hero .section-kicker { margin: 0 0 11px; color: #d9bd81; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.ballpark-hero h3 { margin: 0 0 12px; color: #fffdf6; font-size: clamp(30px, 4vw, 42px); letter-spacing: .06em; }
+.ballpark-hero-copy > p:last-child { max-width: 590px; margin: 0; color: #d8e0d7; font-size: 13px; line-height: 1.85; }
+.ballpark-hero-mark { position: relative; display: grid; width: 142px; height: 142px; place-items: center; border: 1px solid rgba(235, 225, 198, .45); border-radius: 50%; color: #e4d4ac; font-size: 16px; font-weight: 800; letter-spacing: .2em; }
+.ballpark-hero-mark::before, .ballpark-hero-mark::after { position: absolute; width: 94px; height: 94px; border: 1px solid rgba(235, 225, 198, .5); border-radius: 50%; content: ""; }
+.ballpark-hero-mark::after { width: 48px; height: 48px; border-color: rgba(235, 225, 198, .75); }
+.ballpark-hero-mark span { position: relative; z-index: 1; padding: 3px 5px; background: #17372e; }
+.ballpark-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 7px 9px; }
+.ballpark-toolbar .section-kicker { margin: 0 0 4px; color: #9a9a8c; font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 800; letter-spacing: .15em; }
+.ballpark-toolbar h4 { margin: 0; color: #293b31; font-size: 17px; }
+.ballpark-region-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.ballpark-region-filter { min-height: 37px; padding: 0 13px; border: 1px solid #ded8ca; border-radius: 3px; background: #f6f3eb; color: #627066; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.ballpark-region-filter:hover { border-color: #aebcae; background: #edf1e9; }
+.ballpark-region-filter[aria-pressed="true"] { border-color: #244c3d; background: #244c3d; color: #fffdf7; }
+.ballpark-region-filter:focus-visible { outline: 2px solid #52705d; outline-offset: 2px; }
+.ballpark-results-status { min-height: 20px; margin: 0 7px 12px; color: #83877e; font-size: 10px; }
+.ballpark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ballpark-grid-item { min-width: 0; }
+.ballpark-grid-item[hidden] { display: none; }
+.ballpark-card { position: relative; display: flex; height: 100%; min-height: 330px; flex-direction: column; overflow: hidden; padding: 16px 16px 14px; border: 1px solid #e3ded1; border-top: 3px solid #9da99c; background: linear-gradient(145deg, #fffdf8, #f7f4eb); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.ballpark-card:hover { border-color: #c9bea5; box-shadow: 0 8px 22px rgba(34, 48, 38, .08); transform: translateY(-2px); }
+.ballpark-card.is-home-park { border-top-color: #b94037; }
+.ballpark-card-top { display: flex; min-height: 31px; align-items: center; gap: 9px; }
+.ballpark-card-number { color: #a24b42; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.ballpark-card-category { padding: 3px 7px; border: 1px solid #e2ddcf; color: #74796f; font-size: 9px; font-weight: 700; }
+.is-home-park .ballpark-card-category { border-color: #e6c5bd; background: #fff4ef; color: #98483e; }
+.ballpark-card-mark { display: grid; width: 28px; height: 28px; margin-left: auto; place-items: center; border: 1px solid #d8d0bd; border-radius: 50%; color: #68806c; font-size: 10px; }
+.ballpark-card-heading { margin-top: 12px; }
+.ballpark-card-district { margin: 0 0 5px; color: #888b81; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.ballpark-card-heading h4 { margin: 0; color: #263b30; font-size: 18px; line-height: 1.45; }
+.ballpark-card-highlight { min-height: 58px; margin: 8px 0 14px; color: #657166; font-size: 11px; line-height: 1.75; }
+.ballpark-card-facts { display: grid; gap: 7px; margin: auto 0 13px; padding-top: 11px; border-top: 1px solid #e9e3d7; }
+.ballpark-card-fact { display: grid; grid-template-columns: 83px minmax(0, 1fr); align-items: start; gap: 7px; }
+.ballpark-card-fact dt { color: #92948a; font-size: 9px; line-height: 1.65; }
+.ballpark-card-fact dd { min-width: 0; margin: 0; color: #405548; font-size: 10px; font-weight: 700; line-height: 1.65; overflow-wrap: anywhere; }
+.ballpark-card-sources { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.ballpark-card-source { display: inline-flex; min-height: 34px; align-items: center; color: #52705d; font-size: 9px; font-weight: 800; line-height: 1.6; text-underline-offset: 3px; }
+.ballpark-card-source:hover { color: var(--red); }
+.ballpark-note { margin: 13px 7px 0; color: #85877e; font-size: 10px; line-height: 1.7; }
+.ballpark-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 7px 0; color: #84877e; font-size: 10px; }
+.ballpark-sources a { color: #52705d; font-weight: 700; text-underline-offset: 3px; }
+.ballpark-sources a:hover { color: var(--red); }
 .match-fixing-history-page { --case-ink: #1f302b; --case-muted: #707b73; --case-line: #e3ded1; }
 .match-fixing-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr); min-height: 420px; margin: 0 0 46px; overflow: hidden; border-radius: 5px; background: #17372e; color: #fbf8ef; }
 .match-fixing-hero::before { position: absolute; inset: 0; background-image: linear-gradient(112deg, rgba(14, 38, 31, .98) 0%, rgba(19, 54, 44, .91) 58%, rgba(19, 54, 44, .25) 100%), repeating-linear-gradient(0deg, transparent 0 47px, rgba(255,255,255,.035) 48px); content: ""; }
@@ -482,8 +528,21 @@ body {
 .match-fixing-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 0 16px; }
 .match-fixing-section-heading h4 { margin: 0; color: #25372e; font-size: 23px; letter-spacing: .04em; }
 .match-fixing-section-heading > p { margin: 0 0 3px; color: #7b827a; font-size: 10px; }
-.match-fixing-case-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.match-fixing-case-item { min-width: 0; }
+.match-fixing-timeline-section { margin: 0 7px 38px; padding: 22px 22px 17px; border: 1px solid #e5dfd1; background: linear-gradient(120deg, #fffdf8, #f7f4eb); }
+.match-fixing-timeline-section .match-fixing-section-heading { margin-bottom: 4px; }
+.match-fixing-timeline { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(130px, 1fr); gap: 10px; overflow-x: auto; margin: 0; padding: 8px 4px 5px; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; -webkit-overflow-scrolling: touch; list-style: none; }
+.match-fixing-timeline-item { position: relative; min-width: 0; scroll-snap-align: start; }
+.match-fixing-timeline-item:not(:last-child)::after { position: absolute; top: 36px; left: 50%; width: calc(100% + 10px); height: 1px; background: #cfc4ad; content: ""; }
+.match-fixing-timeline-button { position: relative; z-index: 1; display: grid; width: 100%; min-height: 116px; grid-template-rows: 20px 16px minmax(30px, auto) minmax(30px, auto); align-items: center; justify-items: center; gap: 6px; padding: 2px 8px 7px; border: 0; border-radius: 4px; background: transparent; color: inherit; font: inherit; text-align: center; text-decoration: none; cursor: pointer; }
+.match-fixing-timeline-button:hover { background: #f0ece1; }
+.match-fixing-timeline-button:focus-visible { outline: 2px solid #52705d; outline-offset: 2px; }
+.match-fixing-timeline-year { color: #b94037; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 800; }
+.match-fixing-timeline-dot { width: 12px; height: 12px; border: 3px solid #fffdf8; border-radius: 50%; background: #b94037; box-shadow: 0 0 0 1px #c8b99a; }
+.match-fixing-timeline-name { color: #31473a; font-size: 11px; font-weight: 800; line-height: 1.5; }
+.match-fixing-timeline-detail { max-width: 19em; color: #747c72; font-size: 9px; line-height: 1.55; }
+.match-fixing-case-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.match-fixing-case-item { min-width: 0; scroll-margin-top: 24px; }
+.match-fixing-case-item:focus { outline: none; }
 .match-fixing-case-card { position: relative; display: grid; min-height: 165px; grid-template-columns: 32px 60px minmax(100px, 1fr) minmax(94px, auto) 24px; grid-template-areas: "index year name team arrow" "index summary summary team arrow" "index development development team arrow"; align-items: center; gap: 5px 12px; padding: 17px 15px; border: 1px solid #e3ded1; background: linear-gradient(120deg, #fffdf8, #f7f4eb); color: inherit; text-decoration: none; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
 .match-fixing-case-card::before { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: #b94037; content: ""; transform: scaleY(.35); transform-origin: bottom; transition: transform .18s ease; }
 .match-fixing-case-card:hover, .match-fixing-case-card:focus-visible { border-color: #b8a987; box-shadow: 0 8px 18px rgba(41,49,39,.08); transform: translateY(-2px); }
@@ -492,13 +551,55 @@ body {
 .match-fixing-case-index { grid-area: index; color: #a1a096; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; }
 .match-fixing-case-year { grid-area: year; color: #b94037; font-family: 'DM Sans', sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.04em; }
 .match-fixing-case-name { grid-area: name; color: #263a30; font-size: 16px; font-weight: 800; letter-spacing: .025em; }
-.match-fixing-case-summary { grid-area: summary; align-self: start; color: #747c72; font-size: 10px; line-height: 1.65; }
-.match-fixing-case-development { grid-area: development; display: grid; align-self: start; gap: 3px; color: #5f6d62; font-size: 10px; line-height: 1.7; }
-.match-fixing-case-development strong { color: #a2463b; font-size: 9px; }
+.match-fixing-case-summary { grid-area: summary; align-self: start; color: #68736a; font-size: 13px; line-height: 1.8; }
+.match-fixing-case-development { grid-area: development; display: grid; align-self: start; gap: 5px; color: #536257; font-size: 13px; line-height: 1.85; }
+.match-fixing-case-development strong { color: #a2463b; font-size: 11px; }
 .match-fixing-case-team { grid-area: team; display: grid; gap: 4px; color: #42574a; font-size: 11px; font-weight: 700; text-align: right; }
 .match-fixing-case-team > span:first-child { color: #92958b; font-size: 9px; font-weight: 500; }
 .match-fixing-case-arrow { grid-area: arrow; justify-self: end; color: #b94037; font-size: 17px; }
 .match-fixing-case-note { margin: 12px 0 0; color: #85877e; font-size: 10px; line-height: 1.75; }
+.match-fixing-case-actions { margin-top: -1px; }
+.match-fixing-case-people-trigger { display: flex; width: 100%; min-height: 45px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 15px; border: 1px solid #e3ded1; background: #f1eee5; color: #405b49; cursor: pointer; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .025em; text-align: left; transition: background .18s ease, border-color .18s ease; }
+.match-fixing-case-people-trigger:hover { border-color: #b8a987; background: #e9e4d6; }
+.match-fixing-case-people-trigger:focus-visible { position: relative; z-index: 1; outline: 2px solid #52705d; outline-offset: 2px; }
+.match-fixing-case-people-trigger > span:last-child { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border: 1px solid #d7ceba; border-radius: 50%; font-size: 13px; }
+.match-fixing-people-dialog { width: min(980px, calc(100vw - 48px)); max-height: min(90dvh, 940px); background: #f8f6ef; }
+.match-fixing-people-dialog .team-profile-content { padding: 0; }
+.match-fixing-people-header { padding: 28px 38px 23px; background: #17372e; color: #f8f5e9; }
+.match-fixing-people-header .section-kicker { margin: 0 0 8px; color: #d9bd81; font-family: 'DM Sans', sans-serif; font-weight: 800; letter-spacing: .15em; }
+.match-fixing-people-header h3 { padding-right: 40px; color: #fffdf6; font-size: clamp(22px, 3.2vw, 31px); }
+.match-fixing-people-summary { max-width: 720px; margin: 10px 0 0; color: #d8e0d7; font-size: 14px; line-height: 1.8; }
+.match-fixing-people-layout { display: grid; min-height: 300px; grid-template-columns: 225px minmax(0, 1fr); }
+.match-fixing-people-team-nav { display: grid; align-content: start; gap: 6px; padding: 18px 14px; border-right: 1px solid #e3dccd; background: #f0ede4; }
+.match-fixing-people-team-button { display: grid; min-width: 0; grid-template-columns: 27px minmax(0, 1fr); align-items: center; gap: 1px 8px; padding: 10px 9px; border: 1px solid transparent; background: transparent; color: #4a594e; cursor: pointer; font: inherit; text-align: left; }
+.match-fixing-people-team-button:hover { background: #e9e4d8; }
+.match-fixing-people-team-button[aria-pressed="true"] { border-color: #d3c9b4; background: #fffdf7; box-shadow: inset 3px 0 #b94037; color: #263a30; }
+.match-fixing-people-team-button:focus-visible { outline: 2px solid #52705d; outline-offset: 1px; }
+.match-fixing-people-team-button-index { grid-row: span 2; color: #a1493f; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 800; }
+.match-fixing-people-team-button-name { overflow-wrap: anywhere; font-size: 11px; font-weight: 800; line-height: 1.4; }
+.match-fixing-people-team-button-count { color: #85877e; font-size: 9px; line-height: 1.5; }
+.match-fixing-people-panels { min-width: 0; padding: 21px 26px 24px; }
+.match-fixing-people-team-panel[hidden] { display: none; }
+.match-fixing-people-panel-heading { display: flex; align-items: baseline; gap: 11px; margin: 0 0 15px; padding-bottom: 11px; border-bottom: 1px solid #e5dfd1; }
+.match-fixing-people-panel-heading > span { color: #a1493f; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.match-fixing-people-panel-heading h4 { margin: 0; color: #263a30; font-size: 19px; letter-spacing: .025em; }
+.match-fixing-people-entries { display: grid; gap: 10px; }
+.match-fixing-people-entry { padding: 12px 13px; border: 1px solid #e6e0d3; border-left: 3px solid #9baf9e; background: #fffdf8; }
+.match-fixing-people-entry h5 { margin: 0 0 9px; color: #9d473e; font-size: 11px; line-height: 1.6; }
+.match-fixing-people-facts { display: grid; gap: 6px; margin: 0 0 11px; }
+.match-fixing-people-fact { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 8px; }
+.match-fixing-people-fact dt { width: fit-content; padding: 2px 6px; background: #f0ede4; color: #72796f; font-size: 10px; font-weight: 800; line-height: 1.6; }
+.match-fixing-people-fact dd { margin: 0; color: #465449; font-size: 11px; line-height: 1.75; }
+.match-fixing-people-fact:nth-child(2) dd { color: #8f4038; font-weight: 800; }
+.match-fixing-people-fact:nth-child(3) dd { color: #52705d; font-weight: 700; }
+.match-fixing-people-entry p { margin: 0; color: #626d63; font-size: 11px; line-height: 1.8; }
+.match-fixing-people-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.match-fixing-people-list li { padding: 4px 8px; border: 1px solid #e4e0d5; border-radius: 3px; background: #f5f2ea; color: #39483e; font-size: 10px; line-height: 1.5; }
+.match-fixing-people-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 12px; margin-top: 14px; padding-top: 11px; border-top: 1px solid #e9e3d8; }
+.match-fixing-people-sources > span { color: #858a81; font-size: 9px; }
+.match-fixing-people-sources a { color: #52705d; font-size: 9px; font-weight: 700; line-height: 1.6; text-underline-offset: 3px; }
+.match-fixing-people-sources a:hover { color: var(--red); }
+.match-fixing-people-note { margin: 0; padding: 11px 24px 15px; border-top: 1px solid #e7e0d2; color: #85877e; font-size: 9px; line-height: 1.7; }
 .match-fixing-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 11px; color: #84877e; font-size: 10px; }
 .match-fixing-sources a { color: #52705d; font-weight: 700; text-underline-offset: 3px; }
 .match-fixing-sources a:hover { color: var(--red); }
@@ -1083,7 +1184,7 @@ body {
     color: #775b22;
     line-height: 1;
 }
-.champion-mark-trigger, .champion-mark-confetti-trigger {
+.champion-mark-trigger, .champion-mark-confetti-trigger, .tml-championship-series-trigger {
     margin: 0;
     padding: 0;
     border: 0;
@@ -1091,8 +1192,8 @@ body {
     font: inherit;
     cursor: pointer;
 }
-.champion-mark-trigger:hover, .champion-mark-confetti-trigger:hover { filter: brightness(.94); }
-.champion-mark-trigger:focus-visible, .champion-mark-confetti-trigger:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 3px; }
+.champion-mark-trigger:hover, .champion-mark-confetti-trigger:hover, .tml-championship-series-trigger:hover { filter: brightness(.94); }
+.champion-mark-trigger:focus-visible, .champion-mark-confetti-trigger:focus-visible, .tml-championship-series-trigger:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 3px; }
 .championship-confetti-canvas { position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
 .championship-confetti-canvas-dialog { position: absolute; inset: 0; width: 100%; height: 100%; }
 .champion-mark-trophy { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; }
@@ -1324,18 +1425,52 @@ body {
     .header-actions { gap: 5px; }
     .auth-open-button { min-height: 44px; padding: 9px 11px; }
     .history-page-nav {
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        width: min(82vw, 300px);
+        flex-direction: column;
         flex-wrap: nowrap;
         gap: 4px;
-        overflow-x: auto;
-        margin-bottom: 17px;
-        padding: 0 2px 7px;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x proximity;
-        scrollbar-width: thin;
+        overflow-y: auto;
+        margin: 0;
+        padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+        border: 0;
+        background: #fffdf8;
+        box-shadow: 12px 0 36px rgb(20 32 26 / 18%);
+        transform: translateX(-110%);
+        transition: transform 180ms ease;
+        visibility: hidden;
         -webkit-overflow-scrolling: touch;
     }
-    .history-page-nav a { min-height: 46px; flex: 0 0 auto; padding: 0 12px; scroll-snap-align: start; white-space: nowrap; }
-    .history-page-nav a[aria-current="page"]::after { right: 10px; left: 10px; }
+    .history-page-nav.is-open { transform: translateX(0); visibility: visible; }
+    .history-page-nav-toggle {
+        position: fixed;
+        z-index: 999;
+        top: max(12px, calc(env(safe-area-inset-top) + 8px));
+        left: max(8px, calc(env(safe-area-inset-left) + 8px));
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 12px 10px 9px;
+        border: 1px solid #d8d2c4;
+        border-radius: 9px;
+        background: #12372d;
+        color: #fffdf8;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        box-shadow: 0 4px 14px rgb(20 32 26 / 18%);
+        cursor: pointer;
+    }
+    .history-page-nav-toggle[aria-expanded="true"] { z-index: 1001; }
+    .history-page-nav a { min-height: 48px; flex: 0 0 auto; padding: 0 12px; border-bottom: 1px solid #ece7dc; }
+    .history-page-nav a[aria-current="page"]::after { right: 10px; bottom: 0; left: 10px; }
+    .history-page-nav-toggle:focus-visible, .history-page-nav a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     #Breadcrumbs ul { overflow-x: auto; padding-bottom: 3px; overscroll-behavior-x: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
     .tableWrap, .supplemental-history-table-wrap, .international-table-wrap {
         max-width: 100%;
@@ -1369,9 +1504,27 @@ body {
     .supplemental-history-table .supplemental-history-entry { min-width: 76px; }
     .match-fixing-hero-art { width: 44%; }
     .match-fixing-context-copy { grid-template-columns: 1fr; gap: 11px; }
+    .match-fixing-timeline-section { margin-right: 3px; margin-left: 3px; padding: 18px 12px 12px; }
+    .match-fixing-timeline-section .match-fixing-section-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+    .match-fixing-timeline { grid-auto-columns: minmax(116px, 31vw); }
     .match-fixing-case-list { grid-template-columns: 1fr; }
     .match-fixing-case-card { min-height: 0; grid-template-columns: 27px 57px minmax(0, 1fr) 24px; grid-template-areas: "index year name arrow" "index summary summary arrow" "index development development arrow" "index team team arrow"; gap: 5px 9px; padding: 14px 12px; }
+    .match-fixing-case-summary, .match-fixing-case-development { font-size: 12px; line-height: 1.8; }
+    .match-fixing-case-development strong { font-size: 10px; }
     .match-fixing-case-team { justify-self: start; text-align: left; }
+    .match-fixing-case-team { justify-self: start; text-align: left; }
+    .match-fixing-people-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+    .match-fixing-people-header { padding: 25px 18px 18px; }
+    .match-fixing-people-header h3 { padding-right: 38px; }
+    .match-fixing-people-summary { font-size: 13px; }
+    .match-fixing-people-layout { grid-template-columns: minmax(0, 1fr); }
+    .match-fixing-people-team-nav { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid #e3dccd; overscroll-behavior-x: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .match-fixing-people-team-button { flex: 0 0 150px; }
+    .match-fixing-people-panels { padding: 17px 13px 19px; }
+    .match-fixing-people-entry { padding: 11px; }
+    .match-fixing-people-fact { grid-template-columns: 87px minmax(0, 1fr); gap: 6px; }
+    .match-fixing-people-fact dd { font-size: 12px; }
+    .match-fixing-people-note { padding: 10px 14px 13px; }
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -1390,6 +1543,8 @@ body {
     .match-fixing-hero-art { display: none; }
     .match-fixing-hero-footer { gap: 8px; font-size: 7px; }
     .match-fixing-context-copy { grid-template-columns: 1fr; }
+    .match-fixing-timeline-section { padding-right: 10px; padding-left: 10px; }
+    .match-fixing-timeline { grid-auto-columns: 116px; }
     .match-fixing-case-card { grid-template-columns: 25px 52px minmax(0, 1fr) 24px; gap: 5px 8px; padding: 13px 10px; }
     .match-fixing-case-year { font-size: 20px; }
     .match-fixing-case-name { font-size: 14px; }
@@ -1435,4 +1590,51 @@ body {
     .ai-chat-form button { min-width: 66px; min-height: 44px; }
     .ai-assistant-status { padding-right: 15px; padding-left: 15px; }
     .ai-assistant-disclosure { padding-right: 14px; padding-left: 14px; }
+}
+
+@media (max-width: 860px) {
+    .ballpark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+    .ballpark-hero { min-height: 0; grid-template-columns: minmax(0, 1fr) 100px; gap: 15px; padding: 24px 21px; }
+    .ballpark-hero-mark { width: 96px; height: 96px; }
+    .ballpark-hero-mark::before { width: 68px; height: 68px; }
+    .ballpark-hero-mark::after { width: 40px; height: 40px; }
+    .ballpark-toolbar { align-items: flex-start; flex-direction: column; gap: 10px; margin-right: 3px; margin-left: 3px; }
+    .ballpark-region-filters { display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .ballpark-region-filter { min-height: 42px; padding-right: 5px; padding-left: 5px; }
+    .ballpark-results-status { margin-right: 3px; margin-left: 3px; }
+    .ballpark-grid { gap: 10px; }
+    .ballpark-card { min-height: 0; padding: 14px 13px 13px; }
+    .ballpark-card-heading h4 { font-size: 16px; }
+    .ballpark-card-highlight { min-height: 0; font-size: 11px; }
+    .ballpark-card-fact { grid-template-columns: 74px minmax(0, 1fr); gap: 5px; }
+    .ballpark-card-fact dd { font-size: 10px; }
+    .ballpark-card-source { min-height: 40px; }
+    .ballpark-sources { gap: 5px 10px; margin-right: 3px; margin-left: 3px; }
+}
+
+@media (max-width: 560px) {
+    .ballpark-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .ballpark-hero { grid-template-columns: minmax(0, 1fr) 78px; gap: 10px; padding: 21px 16px; }
+    .ballpark-hero .section-kicker { font-size: 8px; letter-spacing: .12em; }
+    .ballpark-hero-mark { width: 76px; height: 76px; font-size: 13px; }
+    .ballpark-hero-mark::before { width: 54px; height: 54px; }
+    .ballpark-hero-mark::after { width: 33px; height: 33px; }
+    .ballpark-toolbar h4 { font-size: 16px; }
+    .ballpark-card { padding: 15px 15px 14px; }
+    .ballpark-card-heading h4 { font-size: 18px; }
+    .ballpark-card-highlight { margin-bottom: 12px; }
+    .ballpark-card-fact { grid-template-columns: 88px minmax(0, 1fr); }
+    .ballpark-note { margin-right: 3px; margin-left: 3px; }
+}
+
+@media (max-width: 360px) {
+    .ballpark-hero { grid-template-columns: minmax(0, 1fr) 58px; padding-right: 12px; padding-left: 12px; }
+    .ballpark-hero-mark { width: 56px; height: 56px; font-size: 11px; }
+    .ballpark-hero-mark::before { width: 42px; height: 42px; }
+    .ballpark-hero-mark::after { width: 26px; height: 26px; }
+    .ballpark-hero-copy > p:last-child { font-size: 12px; }
+    .ballpark-region-filter { font-size: 10px; }
 }

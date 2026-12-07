@@ -635,6 +635,20 @@ const teamHistoryData = [
 // 在高屏雷公與台北太陽之間新增第一金剛傳承欄；前置空欄會在表格顯示時收合，
 // 讓 1997–2002 年兩隊相鄰，2003 年起則由第一金剛與 Rakuten 傳承線使用中間欄。
 teamHistoryData.forEach(yearData => {
+    if (yearData.year >= 2022) {
+        const hawksIndex = yearData.teams.findIndex(team => team?.name === '台鋼雄鷹');
+        if (hawksIndex > 0 && yearData.teams[hawksIndex - 1] === null) {
+            yearData.teams[hawksIndex - 1] = yearData.teams[hawksIndex];
+            yearData.teams[hawksIndex] = null;
+        }
+    }
+    if (yearData.year >= 2003) {
+        const whaleIndex = yearData.teams.findIndex(team => team?.name === '中信鯨');
+        if (whaleIndex > 0 && yearData.teams[whaleIndex - 1] === null) {
+            yearData.teams[whaleIndex - 1] = yearData.teams[whaleIndex];
+            yearData.teams[whaleIndex] = null;
+        }
+    }
     const successorLaneTeam = yearData.year >= 2003 ? yearData.teams[4] : null;
     yearData.teams.splice(5, 0, null);
     if (yearData.year >= 2003) {

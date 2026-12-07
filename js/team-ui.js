@@ -55,7 +55,8 @@ function addSeasonChampionBadges(cell, year, teamName, annualChampionName, suppl
         const isHalfChampion = kind === 'first-half' || kind === 'second-half';
         const isAnnualChampion = kind === 'annual';
         const isTaiwanSeriesChampion = isAnnualChampion && !supplementalLeague && !amateurHistory;
-        const mark = document.createElement(isFeaturedGame || isHalfChampion || isAnnualChampion ? 'button' : 'span');
+        const isTmlSeriesChampion = kind === 'tml' && tmlChampion === teamName;
+        const mark = document.createElement(isFeaturedGame || isHalfChampion || isAnnualChampion || isTmlSeriesChampion ? 'button' : 'span');
         mark.className = `champion-mark champion-mark-${kind}`;
         mark.title = title;
         mark.setAttribute('aria-label', title);
@@ -79,6 +80,15 @@ function addSeasonChampionBadges(cell, year, teamName, annualChampionName, suppl
                 mark.setAttribute('aria-label', `${year} 年${getTeamDisplayName(teamName)}${title}，點擊拋彩帶`);
                 mark.title = `點擊拋下${title}彩帶`;
             }
+        }
+        if (isTmlSeriesChampion) {
+            mark.type = 'button';
+            mark.classList.add('tml-championship-series-trigger');
+            mark.dataset.year = String(year);
+            mark.setAttribute('aria-haspopup', 'dialog');
+            mark.setAttribute('aria-controls', 'tml-championship-series-dialog');
+            mark.setAttribute('aria-label', `查看 ${year} 年台灣大聯盟總冠軍賽比數與個人獎項`);
+            mark.title = `查看 ${year} 年台灣大聯盟總冠軍賽比數與個人獎項`;
         }
         if (isFeaturedGame) {
             mark.type = 'button';

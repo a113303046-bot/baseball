@@ -202,6 +202,110 @@ function initializeTaiwanSeriesDialog() {
     });
 }
 
+function initializeTmlChampionshipSeriesDialog() {
+    const tableBody = document.getElementById('team-history-body');
+    const dialog = document.getElementById('tml-championship-series-dialog');
+    const content = document.getElementById('tml-championship-series-content');
+    const closeButton = document.getElementById('tml-championship-series-close');
+    if (!tableBody || !dialog || !content || !closeButton) return;
+
+    tableBody.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const trigger = event.target.closest('.tml-championship-series-trigger');
+        if (!trigger) return;
+        const year = Number(trigger.dataset.year);
+        const series = tmlChampionshipSeriesData[year];
+        if (!series) return;
+
+        content.replaceChildren();
+        const kicker = document.createElement('p');
+        kicker.className = 'section-kicker';
+        kicker.textContent = 'TAIWAN MAJOR LEAGUE · CHAMPIONSHIP';
+        const season = document.createElement('p');
+        season.className = 'team-profile-season';
+        season.textContent = `台灣大聯盟 ${year - 1996} 年｜總冠軍賽`;
+        const title = document.createElement('h3');
+        title.id = 'tml-championship-series-title';
+        title.textContent = `${year} 年台灣大聯盟總冠軍賽`;
+        content.append(kicker, season, title);
+
+        const matchup = document.createElement('div');
+        matchup.className = 'taiwan-series-matchup';
+        matchup.setAttribute('aria-label', '台灣大聯盟總冠軍賽系列賽勝場比數');
+        matchup.append(createTaiwanSeriesTeamPanel(series.champion, series.score[0], '冠軍', year));
+        const separator = document.createElement('span');
+        separator.className = 'taiwan-series-versus';
+        separator.textContent = '—';
+        separator.setAttribute('aria-hidden', 'true');
+        matchup.append(separator, createTaiwanSeriesTeamPanel(series.runnerUp, series.score[1], '亞軍', year));
+        content.appendChild(matchup);
+
+        const gameSequence = document.createElement('p');
+        gameSequence.className = 'taiwan-series-game-sequence';
+        gameSequence.textContent = `冠軍隊逐戰結果（○勝、●敗）：${series.games}`;
+        content.appendChild(gameSequence);
+
+        const mvpSection = document.createElement('section');
+        mvpSection.className = 'taiwan-series-mvp';
+        const mvpLabel = document.createElement('span');
+        mvpLabel.textContent = '總冠軍賽 MVP';
+        const mvpName = document.createElement('strong');
+        mvpName.textContent = series.mvp;
+        mvpSection.append(mvpLabel, mvpName);
+        content.appendChild(mvpSection);
+
+        const awards = document.createElement('section');
+        awards.className = 'taiwan-series-awards';
+        const awardsHeading = document.createElement('h4');
+        awardsHeading.textContent = '優秀球員';
+        const awardCards = document.createElement('div');
+        awardCards.className = 'taiwan-series-award-cards';
+        [
+            ['勝隊優秀球員', series.champion, series.outstanding?.[0] || series.noOutstanding],
+            ['敗隊優秀球員', series.runnerUp, series.outstanding?.[1] || series.noOutstanding]
+        ].forEach(([label, teamName, player]) => {
+            const card = document.createElement('div');
+            card.className = 'taiwan-series-award-card';
+            const team = document.createElement('span');
+            team.textContent = `${label}｜${teamName}`;
+            const playerName = document.createElement('strong');
+            playerName.textContent = player;
+            card.append(team, playerName);
+            awardCards.appendChild(card);
+        });
+        awards.append(awardsHeading, awardCards);
+        content.appendChild(awards);
+
+        const sources = document.createElement('nav');
+        sources.className = 'team-profile-sources';
+        sources.setAttribute('aria-label', '台灣大聯盟總冠軍賽資料來源');
+        const sourceLabel = document.createElement('span');
+        sourceLabel.textContent = '資料來源';
+        const sourceLink = document.createElement('a');
+        sourceLink.href = tmlChampionshipSeriesSource.url;
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener noreferrer';
+        sourceLink.textContent = `${tmlChampionshipSeriesSource.label} ↗`;
+        sources.append(sourceLabel, sourceLink);
+        content.appendChild(sources);
+
+        dialog.showModal();
+        requestAnimationFrame(() => {
+            if (!dialog.open) return;
+            const dialogBounds = dialog.getBoundingClientRect();
+            const titleBounds = title.getBoundingClientRect();
+            launchChampionshipConfetti({
+                x: titleBounds.left + titleBounds.width / 2 - dialogBounds.left,
+                y: titleBounds.top + titleBounds.height / 2 - dialogBounds.top
+            }, series.champion, true, dialog);
+        });
+    });
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+}
+
 function createChallengeSeriesTeamPanel(teamName, record, status, year, isWinner) {
     const panel = document.createElement('div');
     panel.className = `taiwan-series-team ${isWinner ? 'is-champion' : 'is-runner-up'}`;

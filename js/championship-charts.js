@@ -217,6 +217,7 @@ function setActiveHistoryPage(pageId) {
     const activePageTitle = {
         'championship-stats-page': '冠軍條狀圖',
         'attendance-history-page': '中職歷年票房',
+        'ballpark-history-page': '球場介紹',
         'international-history-page': '國際賽成績沿革',
         'draft-history-page': '歷年選秀',
         'historical-fantasy-team-page': '歷史夢幻隊',
@@ -229,6 +230,7 @@ function setActiveHistoryPage(pageId) {
     if (signedIn && pageSubtitle) pageSubtitle.textContent = {
         'championship-stats-page': '以同一沿革直欄彙整球隊的年度總冠軍與半季冠軍紀錄。',
         'attendance-history-page': '依年度比較總觀眾人次與平均單場進場人數。',
+        'ballpark-history-page': '依地區瀏覽中職一軍主場與巡迴賽事球場。',
         'international-history-page': '從 1969 年起，依代表隊層級瀏覽國際賽成績。',
         'draft-history-page': '依年度、場次和球隊查閱中華職棒各輪選秀名單。',
         'historical-fantasy-team-page': '選出你心目中的中職歷史最佳球員，整理一份屬於自己的夢幻隊。',
@@ -245,6 +247,7 @@ function syncHistoryPageFromHash() {
     const pageIdByHash = {
         '#championship-stats-page': 'championship-stats-page',
         '#attendance-history-page': 'attendance-history-page',
+        '#ballpark-history-page': 'ballpark-history-page',
         '#international-history-page': 'international-history-page',
         '#draft-history-page': 'draft-history-page',
         '#historical-fantasy-team-page': 'historical-fantasy-team-page',

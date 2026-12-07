@@ -6,10 +6,29 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 綁定導覽優先於各區塊渲染，避免任一資料區塊發生錯誤時整頁無法切換。
     const historyPageNav = document.querySelector('.history-page-nav');
+    const historyPageNavToggle = document.querySelector('.history-page-nav-toggle');
+    const closeHistoryPageNav = () => {
+        historyPageNav?.classList.remove('is-open');
+        historyPageNavToggle?.setAttribute('aria-expanded', 'false');
+    };
+    historyPageNavToggle?.addEventListener('click', () => {
+        const isOpen = historyPageNav?.classList.toggle('is-open') ?? false;
+        historyPageNavToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Node)) return;
+        if (historyPageNav?.classList.contains('is-open')
+            && !historyPageNav.contains(event.target)
+            && !historyPageNavToggle?.contains(event.target)) closeHistoryPageNav();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeHistoryPageNav();
+    });
     historyPageNav?.addEventListener('click', event => {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest('a[href^="#"]');
         if (!link || !historyPageNav.contains(link)) return;
+        closeHistoryPageNav();
         try {
             setActiveHistoryPage(link.hash.slice(1));
         } catch (error) {
@@ -26,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeTeamProfileDialog();
     initializeChampionGameDialog();
     initializeTaiwanSeriesDialog();
+    initializeTmlChampionshipSeriesDialog();
     initializeChallengeSeriesDialog();
     initializeChampionConfetti();
     initializeSeasonProfileDialog();
@@ -33,6 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeHistoricalFantasyTeam();
     initializeChampionshipAdmin();
     initializeInternationalHistory();
+    initializeBallparkHistory();
 
     // 執行初始化函數
     initializeTeamLogos();

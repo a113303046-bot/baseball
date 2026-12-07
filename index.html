@@ -51,14 +51,14 @@
                     <header class="ai-assistant-heading">
                         <p class="section-kicker">AI BASEBALL ASSISTANT</p>
                         <h3 id="ai-assistant-title">棒球史冊 AI 助手</h3>
-                        <p>可詢問中職沿革、冠軍紀錄，以及目前頁面顯示的資料。</p>
+                        <p>可依問題查詢本站各頁資料，整理球隊沿革、冠軍、票房與專題紀錄。</p>
                     </header>
                     <div class="ai-chat-messages" id="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
-                        <article class="ai-chat-message ai-chat-message-assistant"><p>你好！我可以根據棒球史冊目前顯示的資料，協助整理球隊沿革與賽事紀錄。</p></article>
+                        <article class="ai-chat-message ai-chat-message-assistant"><p>你好！我可以查詢棒球史冊各頁資料，協助整理球隊沿革、冠軍與賽事紀錄。</p></article>
                     </div>
                     <div class="ai-chat-suggestions" aria-label="建議問題">
-                        <button type="button" data-ai-prompt="整理中信兄弟 2020 年球季的重點紀錄。">中信兄弟 2020 球季</button>
-                        <button type="button" data-ai-prompt="目前頁面有哪些年度冠軍紀錄？">年度冠軍紀錄</button>
+                        <button type="button" data-ai-prompt="整理中信兄弟 2020 年的上、下半季與年度總冠軍紀錄，並簡要說明差異。">中信兄弟 2020 冠軍</button>
+                        <button type="button" data-ai-prompt="依本站資料整理 2009 年黑象事件與中職票房變化，並說明資料能支持哪些結論。">黑象事件與票房</button>
                     </div>
                     <p class="ai-assistant-status" id="ai-assistant-status" role="status" aria-live="polite">正在準備 AI 助手……</p>
                     <form class="ai-chat-form" id="ai-chat-form">
@@ -131,6 +131,10 @@
                 <button class="team-profile-close" id="taiwan-series-close" type="button" aria-label="關閉台灣大賽結果">×</button>
                 <article class="team-profile-content" id="taiwan-series-content"></article>
             </dialog>
+            <dialog class="team-profile-dialog game-summary-dialog" id="tml-championship-series-dialog" aria-labelledby="tml-championship-series-title">
+                <button class="team-profile-close" id="tml-championship-series-close" type="button" aria-label="關閉台灣大聯盟總冠軍賽結果">×</button>
+                <article class="team-profile-content" id="tml-championship-series-content"></article>
+            </dialog>
             <dialog class="team-profile-dialog game-summary-dialog" id="challenge-series-dialog" aria-labelledby="challenge-series-title">
                 <button class="team-profile-close" id="challenge-series-close" type="button" aria-label="關閉季後挑戰賽結果">×</button>
                 <article class="team-profile-content" id="challenge-series-content"></article>
@@ -146,12 +150,18 @@
                 <button class="team-profile-close" id="year-archive-close" type="button" aria-label="關閉年度戰績">×</button>
                 <article class="team-profile-content" id="year-archive-content"></article>
             </dialog>
+            <dialog class="team-profile-dialog match-fixing-people-dialog" id="match-fixing-people-dialog" aria-labelledby="match-fixing-people-title">
+                <button class="team-profile-close" id="match-fixing-people-close" type="button" aria-label="關閉案件人員名單">×</button>
+                <article class="team-profile-content" id="match-fixing-people-content"></article>
+            </dialog>
             <section class="history-section" id="team-history" aria-labelledby="history-title" hidden>
-                <nav class="history-page-nav" aria-label="棒球史冊頁面">
+                <button class="history-page-nav-toggle" type="button" aria-expanded="false" aria-controls="history-page-nav">☰ <span>頁面</span></button>
+                <nav class="history-page-nav" id="history-page-nav" aria-label="棒球史冊頁面">
                     <a href="#team-history-page" aria-current="page">球隊沿革</a>
                     <a href="#match-fixing-history-page">職棒假球</a>
                     <a href="#championship-stats-page">冠軍條狀圖</a>
                     <a href="#attendance-history-page">中職歷年票房</a>
+                    <a href="#ballpark-history-page">球場介紹</a>
                     <a href="#international-history-page">國際賽沿革</a>
                     <a href="#draft-history-page">歷年選秀</a>
                     <a href="#historical-fantasy-team-page">歷史夢幻隊</a>
@@ -230,11 +240,11 @@
                         </div>
                         <div class="match-fixing-hero-art" aria-hidden="true">
                             <span class="match-fixing-art-label">THE PRICE OF TRUST</span>
-                            <span class="match-fixing-art-year">95<span>—</span>09</span>
+                            <span class="match-fixing-art-year">90<span>—</span>09</span>
                             <span class="match-fixing-art-stitch"></span>
                             <span class="match-fixing-art-caption">一場比賽<br>不只是一場比賽</span>
                         </div>
-                        <div class="match-fixing-hero-footer"><span>1995 — 2009</span><span>六筆收錄紀事</span><span>台灣職棒・誠信紀事</span></div>
+                        <div class="match-fixing-hero-footer"><span>1990 — 2009</span><span>六筆案件・兩個沿革節點</span><span>台灣職棒・誠信紀事</span></div>
                     </header>
 
                     <section class="match-fixing-context" aria-label="事件背景">
@@ -242,10 +252,15 @@
                         <div class="match-fixing-context-copy"><p>球迷走進球場，是相信每一次投球、每一次揮棒都在公平競爭。簽賭與比賽操控的陰影，讓這份相信受到傷害；球隊的更迭與離場，也讓許多人的職棒記憶出現斷裂。</p><p>以下依年份整理常見的事件稱呼與相關球隊，並提供延伸資料。了解事件脈絡，是記住傷痕，也是理解運動誠信為何重要。</p></div>
                     </section>
 
+                    <section class="match-fixing-timeline-section" aria-labelledby="match-fixing-timeline-title">
+                        <div class="match-fixing-section-heading"><div><p class="section-kicker">THE TIMELINE · 1990—2009</p><h4 id="match-fixing-timeline-title">假球案與職棒沿革時間軸</h4></div><p>左右滑動瀏覽；點案件可看介紹，點沿革節點可看來源</p></div>
+                        <ol class="match-fixing-timeline" id="match-fixing-timeline" aria-label="假球案件橫向時間軸"></ol>
+                    </section>
+
                     <section class="match-fixing-case-section" id="match-fixing-cases" aria-labelledby="match-fixing-cases-title" tabindex="-1">
-                        <div class="match-fixing-section-heading"><div><p class="section-kicker">THE CASES · 1995—2009</p><h4 id="match-fixing-cases-title">沿著年份，回看六筆紀事</h4></div><p>卡片整理事件脈絡；點擊可閱讀來源 ↗</p></div>
+                        <div class="match-fixing-section-heading"><div><p class="section-kicker">THE CASES · 1995—2009</p><h4 id="match-fixing-cases-title">沿著年份，回看六筆紀事</h4></div><p>選取案件閱讀來源；開啟分隊檔案查看人物與司法結果</p></div>
                         <ol class="match-fixing-case-list" id="match-fixing-case-list" aria-label="職棒假球事件年表"></ol>
-                        <p class="match-fixing-case-note">1995 年「黑虎」多被回顧為早期疑雲；中央社整理的五次大規模假球案則從 1996 年「黑鷹」事件算起。各事件查辦情況不同，「相關球隊」只表示事件脈絡，不代表全隊涉案；個人法律責任以司法判決為準。</p>
+                        <p class="match-fixing-case-note">1995 年「黑虎」多被回顧為早期疑雲；中央社整理的五次大規模假球案則從 1996 年「黑鷹」事件算起。各案人員依球隊、角色及可核實的司法處理分組，名單並非完整傳訊名單；相關球隊不代表全隊涉案，遭調查或起訴不等於定罪，受挾持者也不應與涉案者混為一談。</p>
                         <nav class="match-fixing-sources" aria-label="專題延伸閱讀"><span>延伸閱讀</span><a href="https://sports.ltn.com.tw/news/paper/1278869" target="_blank" rel="noopener noreferrer">自由體育・六次假球事件回顧 ↗</a><a href="https://www.cna.com.tw/news/aspt/201903110057.aspx" target="_blank" rel="noopener noreferrer">中央社・職棒黑歷史與球隊影響 ↗</a><a href="https://www.cna.com.tw/news/aspt/202409275002.aspx" target="_blank" rel="noopener noreferrer">中央社・假球案與球迷、票房衝擊 ↗</a><a href="https://cpbl.com.tw/xmdoc/cont?sid=0L132509210082169510" target="_blank" rel="noopener noreferrer">中職官方・2007 年中信鯨事件說明 ↗</a></nav>
                     </section>
 
@@ -336,6 +351,31 @@
                         <span>資料來源</span>
                         <a href="https://zxc22.idv.tw/history.asp?clickflag=999" target="_blank" rel="noopener noreferrer">中華職棒歷年觀眾平均人數 ↗</a>
                         <a href="https://cpbl.com.tw/xmdoc/cont?sid=0P311368939485570134" target="_blank" rel="noopener noreferrer">CPBL 官方 2025 球季觀眾紀錄 ↗</a>
+                    </nav>
+                </section>
+                <section class="history-page-view ballpark-history-page" id="ballpark-history-page" aria-labelledby="ballpark-history-title" hidden>
+                    <header class="ballpark-hero">
+                        <div class="ballpark-hero-copy">
+                            <p class="section-kicker">CPBL BALLPARK GUIDE · 2026</p>
+                            <h3 id="ballpark-history-title">球場介紹</h3>
+                            <p>從六隊的主場，到各地巡迴賽事球場。用地址、觀眾容量與場地特色，認識中職比賽所在的城市。</p>
+                        </div>
+                        <div class="ballpark-hero-mark" aria-hidden="true"><span>球場</span></div>
+                    </header>
+                    <div class="ballpark-toolbar">
+                        <div>
+                            <p class="section-kicker">FIND A BALLPARK</p>
+                            <h4>依地區瀏覽</h4>
+                        </div>
+                        <div class="ballpark-region-filters" id="ballpark-region-filters" role="group" aria-label="依地區篩選球場"></div>
+                    </div>
+                    <p class="ballpark-results-status" id="ballpark-results-status" role="status" aria-live="polite"></p>
+                    <ul class="ballpark-grid" id="ballpark-grid" aria-label="中職一軍球場介紹"></ul>
+                    <p class="ballpark-note">觀眾容量依公開球場資料整理，實際開放座位可能隨賽事配置調整；比賽安排與交通資訊請以聯盟及場館公告為準。</p>
+                    <nav class="ballpark-sources" aria-label="球場資料來源">
+                        <span>延伸資料</span>
+                        <a href="https://www.cpbl.com.tw/field" target="_blank" rel="noopener noreferrer">CPBL 官方球場介紹 ↗</a>
+                        <a href="https://www.cpbl.com.tw/" target="_blank" rel="noopener noreferrer">CPBL 官方網站 ↗</a>
                     </nav>
                 </section>
                 <section class="history-page-view international-history-page" id="international-history-page" aria-labelledby="international-history-title" hidden>
@@ -542,7 +582,7 @@
             messagingSenderId: "343594574297",
             appId: "1:343594574297:web:e122956794aa9b1dae79c8",
             measurementId: "G-V1FQ5Q79G6",
-            recaptchaSiteKey: ""
+            recaptchaSiteKey: "6Lc240AuAAAAAAdTwE7Ttu7EBfuGOlh6oFkiSzab"
         };
         window.firebaseConfig = firebaseConfig;
         firebase.initializeApp(firebaseConfig);
@@ -653,6 +693,7 @@
     <script src="data/team-appearance.js"></script>
     <script src="data/championship-data.js"></script>
     <script src="data/taiwan-series-data.js"></script>
+    <script src="data/tml-championship-series-data.js"></script>
     <script src="data/year-archive-data.js"></script>
     <script src="data/league-bulletin-data.js"></script>
     <script src="data/challenge-series-data.js"></script>
@@ -663,6 +704,7 @@
     <script src="data/amateur-baseball-history-data.js"></script>
     <script src="data/match-fixing-history-data.js"></script>
     <script src="data/attendance-history-data.js"></script>
+    <script src="data/ballpark-data.js"></script>
     <script src="data/team-history-data.js"></script>
     <script src="js/team-ui.js"></script>
     <script src="js/team-history.js"></script>
@@ -670,6 +712,7 @@
     <script src="js/championship-charts.js"></script>
     <script src="js/international-history.js"></script>
     <script src="js/attendance-history.js"></script>
+    <script src="js/ballpark-history.js"></script>
     <script src="js/supplemental-history.js"></script>
     <script src="js/draft-history.js"></script>
     <script src="js/fantasy-team.js"></script>
