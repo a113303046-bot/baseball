@@ -185,7 +185,10 @@ function activePageKey() {
 function describeError(error) {
     const message = String(error?.message || "");
     if (/app.?check|403|permission_denied/i.test(message)) {
-        return "App Check 尚未通過。若在本機測試，請從瀏覽器主控台複製產生的 debug token，並在 Firebase Console 的 App Check > Apps 為 baseball 網頁 App 登記。";
+        if (LOCAL_HOSTS.has(window.location.hostname)) {
+            return "本機 App Check 尚未通過。請從瀏覽器主控台複製產生的 debug token，並在 Firebase Console > App Check > Apps 為 baseball 網頁 App 登記。";
+        }
+        return `正式網站（${window.location.hostname}）的 AI 請求遭拒。請確認 Firebase Console > App Check > Apps 的 baseball 網頁 App 已註冊，且網站載入的 reCAPTCHA Enterprise site key 與註冊金鑰一致、允許此網域；若設定正確，請再確認 Firebase AI Logic / Gemini Developer API 已啟用。`;
     }
     if (/not found|404|model/i.test(message)) {
         return "Firebase AI Logic 無法使用目前模型，請確認專案已啟用 Gemini Developer API。";
